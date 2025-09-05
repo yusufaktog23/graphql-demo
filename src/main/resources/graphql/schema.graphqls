@@ -1,0 +1,23 @@
+
+type Query{
+    customers: [Customer]
+    customerById(id: ID): Customer
+    filterByName(name: String): [Customer]
+    filterByAgeRange(range: AgeRangeFilter): [Customer]
+    createCustomers(numberOfCustomers: Int): [Customer]
+
+}
+
+type Customer{
+    id: ID
+    age: Int,
+    name: String
+    address: String
+    email: String
+}
+
+
+input AgeRangeFilter{
+    minAge: Int,
+    maxAge: Int
+}
